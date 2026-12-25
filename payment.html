@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050816" />
+  <title>Payment — TECHNOVIZA 2K27</title>
+  <meta
+    name="description"
+    content="Step 2: Complete your UPI payment for TECHNOVIZA 2K27 and enter your 12-digit UPI Transaction ID (UTR). Registration Fee: ₹300 per person."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="payment">
+  <a class="skip-link" href="#mainContent">Skip to payment</a>
+
+  <!-- Shared Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="TECHNOVIZA 2K27 Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" stroke="url(#brandGrad)" stroke-width="2" />
+            <circle cx="18" cy="18" r="4" fill="#00e5ff" />
+            <circle cx="10" cy="12" r="2.2" fill="#8b5cf6" />
+            <circle cx="26" cy="12" r="2.2" fill="#8b5cf6" />
+            <circle cx="11" cy="25" r="2.2" fill="#00e5ff" />
+            <circle cx="25" cy="25" r="2.2" fill="#00e5ff" />
+            <path d="M12 13L15.5 16M24 13L20.5 16M13 23.5L15.8 20.5M23 23.5L20.2 20.5" stroke="url(#brandGrad)" stroke-width="1.6" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="brandGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00e5ff" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>TECHNOVIZA <span>2K27</span></strong>
+          <small>Dept. of AIML</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="register.html">Register</a>
+        <a href="payment.html" class="active" aria-current="page">Payment</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html" class="btn btn-sm btn-primary nav-cta" id="navRegisterBtn">Register Now</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Page Header -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="flow-steps" aria-label="Registration Progress">
+          <a href="register.html" class="flow-step flow-done">1. Registration Details</a>
+          <span class="flow-sep" aria-hidden="true">&rarr;</span>
+          <span class="flow-step flow-active">2. Payment &amp; UTR</span>
+        </div>
+        <h1>Complete UPI Payment</h1>
+        <p>
+          Review your registration details, pay the total amount via UPI QR code, enter your <strong>12-digit UPI Transaction ID (UTR)</strong>, and click <strong>Submit Registration</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <!-- Closed Banner (shown automatically after deadline) -->
+        <div class="closed-banner hidden" id="closedBanner" role="alert">
+          <div class="closed-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="15" y1="9" x2="9" y2="15" />
+              <line x1="9" y1="9" x2="15" y2="15" />
+            </svg>
+          </div>
+          <div>
+            <h3>Registrations Are Closed</h3>
+            <p>
+              Online registration closed on <strong>27/01/2027 at 11:59 PM IST</strong>. For urgent queries, please reach out on the <a href="contact.html" class="inline-link">Contact page</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="register-layout">
+          <!-- Payment Form -->
+          <form class="reg-form glass-card" id="paymentForm" novalidate>
+            <!-- Clear Fee Banner inside Payment Section -->
+            <div class="payment-fee-callout">
+              <div>
+                <span class="payment-fee-label">Registration Fee: ₹300 per person</span>
+                <p class="payment-fee-formula" id="paymentFormula">₹300 × 1 person (Leader) = ₹300</p>
+              </div>
+              <div class="payment-total-pill">
+                <small>Total Payable</small>
+                <strong id="paymentTotalAmount">₹300</strong>
+              </div>
+            </div>
+
+            <div class="payment-box">
+              <div class="qr-panel">
+                <div class="qr-frame" id="qrFrame" aria-label="UPI QR code for payment">
+                  <div class="qr-placeholder" id="qrPlaceholder">Generating QR…</div>
+                </div>
+                <p class="qr-caption">Scan with GPay, PhonePe, Paytm, or FamPay</p>
+                <p class="qr-amount-note">Amount pre-filled: <strong id="qrAmountText">₹300</strong></p>
+              </div>
+
+              <div class="upi-details">
+                <div class="upi-row">
+                  <span class="upi-label">Payee UPI ID</span>
+                  <div class="upi-copy-box">
+                    <code id="upiIdValue">8073911926@nyes</code>
+                    <button type="button" class="btn-icon-copy" id="copyUpiBtn" aria-label="Copy UPI ID">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                      <span id="copyUpiLabel">Copy</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="upi-instructions">
+                  <ol>
+                    <li>Scan the QR code or tap <strong>Pay via UPI App</strong> below.</li>
+                    <li>Verify the exact amount: <strong id="instructionTotal">₹300</strong>.</li>
+                    <li>After paying, open the transaction details in your UPI app.</li>
+                    <li>Enter the <strong>12-digit UPI Transaction ID (UTR)</strong> below.</li>
+                  </ol>
+                </div>
+
+                <a
+                  href="upi://pay?pa=8073911926@nyes&pn=TECHNOVIZA%202K27&am=300&cu=INR&tn=TECHNOVIZA%202K27%20Registration"
+                  class="btn btn-secondary btn-full"
+                  id="upiDeepLink"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                  </svg>
+                  <span>Pay <strong id="upiBtnAmount">₹300</strong> via UPI App</span>
+                </a>
+                <p class="upi-mobile-note">Best on mobile phones with a UPI app installed.</p>
+              </div>
+            </div>
+
+            <!-- 12-digit UPI Transaction ID (UTR) -->
+            <div class="field utr-field">
+              <label for="utr">
+                12-Digit UPI Transaction ID (UTR) <span class="req">*</span>
+              </label>
+              <input
+                type="text"
+                id="utr"
+                name="utr"
+                inputmode="numeric"
+                pattern="[0-9]{12}"
+                maxlength="12"
+                placeholder="Enter exact 12-digit UTR (e.g., 435812345678)"
+                autocomplete="off"
+                required
+              />
+              <small class="field-hint">Find this 12-digit number in GPay / PhonePe / Paytm / FamPay under transaction details (also called UTR, UPI Ref No., or Ref ID).</small>
+              <span class="field-error" id="err-utr"></span>
+            </div>
+
+            <div class="form-alert hidden" id="formAlert" role="alert" aria-live="assertive"></div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-lg btn-primary btn-full" id="submitBtn">
+                <span class="btn-spinner hidden" id="submitSpinner" aria-hidden="true"></span>
+                <span id="submitBtnText">Submit Registration</span>
+              </button>
+              <p class="submit-note">
+                Payments are marked <strong>Pending verification</strong> until confirmed by our organizing team.
+              </p>
+            </div>
+          </form>
+
+          <!-- Registration Review Sidebar -->
+          <aside class="summary-sidebar" aria-label="Registration Details Review">
+            <div class="summary-card glass-card">
+              <div class="summary-head">
+                <span class="mono-tag">REVIEW DETAILS</span>
+                <h3>Your Registration</h3>
+              </div>
+
+              <div class="summary-fee-tag">Registration Fee: <strong>₹300 per person</strong></div>
+
+              <dl class="summary-list">
+                <div>
+                  <dt>Leader</dt>
+                  <dd id="payReviewLeader">—</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd id="payReviewEmail">—</dd>
+                </div>
+                <div>
+                  <dt>Phone</dt>
+                  <dd id="payReviewPhone">—</dd>
+                </div>
+                <div>
+                  <dt>College</dt>
+                  <dd id="payReviewCollege">—</dd>
+                </div>
+                <div>
+                  <dt>Dept &amp; Year</dt>
+                  <dd id="payReviewDeptYear">—</dd>
+                </div>
+                <div>
+                  <dt>Events</dt>
+                  <dd id="payReviewEvents">—</dd>
+                </div>
+                <div>
+                  <dt>Team Members</dt>
+                  <dd id="payReviewMembers">None (Solo)</dd>
+                </div>
+                <div>
+                  <dt>Participants</dt>
+                  <dd id="payReviewCount">1 person</dd>
+                </div>
+              </dl>
+
+              <div class="summary-total">
+                <span>Total Payable</span>
+                <strong id="payReviewTotal">₹300</strong>
+              </div>
+
+              <a href="register.html" class="btn btn-ghost btn-sm btn-full edit-details-btn">
+                &larr; Edit Registration Details
+              </a>
+
+              <div class="summary-deadline">
+                <small>Last date to register</small>
+                <strong>27/01/2027, 11:59 PM IST</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Registration Success Modal -->
+  <div class="modal-backdrop hidden" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-panel glass-card success-panel">
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <h3 id="successTitle">Registration Submitted!</h3>
+      <p class="success-sub">
+        Thank you for registering for <strong>TECHNOVIZA 2K27</strong>. Your payment reference has been received and marked as:
+      </p>
+      <span class="status-pill status-pending">Pending verification</span>
+
+      <dl class="receipt-grid" id="successReceipt"></dl>
+
+      <p class="success-tip">
+        Please save your <strong>Registration ID</strong> and <strong>UTR</strong> and bring your college ID on 29/01/2027. Lunch will be provided!
+      </p>
+      <a href="index.html" class="btn btn-primary btn-full" id="successHomeBtn">Back to Home</a>
+    </div>
+  </div>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-title">TECHNOVIZA <span>2K27</span></strong>
+        <p>Where Ideas Meet Intelligence &bull; Shree Venkateshwara Hi-Tech Engineering College (Dept. of AIML)</p>
+      </div>
+      <div class="footer-meta">
+        <span>29/01/2027 (Friday) &bull; College Auditorium &bull; Lunch will be provided</span>
+        <span>Registration Fee: ₹300 per person &bull; Last date: 27/01/2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Quick Action Bar -->
+  <div class="mobile-cta-bar" id="mobileCtaBar">
+    <div>
+      <small>Fee: ₹300 / person</small>
+      <strong id="mobileTotalText">Total: ₹300</strong>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="mobileSubmitBtn">Submit</button>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lightweight QR Code Generator library (with automatic image API fallback in script.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

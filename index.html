@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050816" />
+  <title>TECHNOVIZA 2K27: Where Ideas Meet Intelligence</title>
+  <meta
+    name="description"
+    content="TECHNOVIZA 2K27 — Department of AIML, Shree Venkateshwara Hi-Tech Engineering College. 29/01/2027 (Friday), College Auditorium. Lunch will be provided. Registration Fee: ₹300 per person."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- Shared Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="TECHNOVIZA 2K27 Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" stroke="url(#brandGrad)" stroke-width="2" />
+            <circle cx="18" cy="18" r="4" fill="#00e5ff" />
+            <circle cx="10" cy="12" r="2.2" fill="#8b5cf6" />
+            <circle cx="26" cy="12" r="2.2" fill="#8b5cf6" />
+            <circle cx="11" cy="25" r="2.2" fill="#00e5ff" />
+            <circle cx="25" cy="25" r="2.2" fill="#00e5ff" />
+            <path d="M12 13L15.5 16M24 13L20.5 16M13 23.5L15.8 20.5M23 23.5L20.2 20.5" stroke="url(#brandGrad)" stroke-width="1.6" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="brandGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00e5ff" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>TECHNOVIZA <span>2K27</span></strong>
+          <small>Dept. of AIML</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="events.html">Events</a>
+        <a href="register.html">Register</a>
+        <a href="payment.html">Payment</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html" class="btn btn-sm btn-primary nav-cta" id="navRegisterBtn">Register Now</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Hero / Animated AI-Themed Banner -->
+    <section class="hero">
+      <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-main">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Shree Venkateshwara Hi-Tech Engineering College &bull; Department of AIML</span>
+          </div>
+
+          <h1 class="hero-title">
+            TECHNOVIZA <span class="gradient-text">2K27</span>
+          </h1>
+          <p class="hero-subtitle">Where Ideas Meet Intelligence</p>
+
+          <!-- Prominent Registration Fee Banner -->
+          <div class="hero-fee-banner" role="note" aria-label="Registration Fee">
+            <span class="fee-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9" />
+              </svg>
+            </span>
+            <span class="hero-fee-text">Registration Fee: <strong>₹300 per person</strong></span>
+            <span class="hero-fee-sub">Lunch will be provided</span>
+          </div>
+
+          <div class="hero-meta-grid">
+            <div class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <div>
+                <small>Event Date</small>
+                <strong>29/01/2027 (Friday)</strong>
+              </div>
+            </div>
+
+            <div class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <small>Venue</small>
+                <strong>College Auditorium</strong>
+              </div>
+            </div>
+
+            <div class="meta-chip meta-chip-lunch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                <line x1="6" y1="1" x2="6" y2="4" />
+                <line x1="10" y1="1" x2="10" y2="4" />
+                <line x1="14" y1="1" x2="14" y2="4" />
+              </svg>
+              <div>
+                <small>Hospitality</small>
+                <strong>Lunch will be provided</strong>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero-deadline-note">
+            Last date to register: <strong>27/01/2027 (11:59 PM IST)</strong>
+          </p>
+
+          <div class="hero-actions">
+            <a href="register.html" class="btn btn-lg btn-primary" id="heroRegisterBtn">
+              <span>Register Now</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="events.html" class="btn btn-lg btn-ghost">Explore Events</a>
+          </div>
+        </div>
+
+        <!-- Animated AI Core Card & Countdown -->
+        <aside class="hero-aside" aria-label="Registration Countdown">
+          <div class="ai-core-card">
+            <div class="ai-status-row">
+              <span class="status-pill status-open" id="heroStatusPill">
+                <span class="status-dot"></span>
+                <span id="heroStatusText">Registrations Open</span>
+              </span>
+              <span class="mono-tag">AIML // 2027</span>
+            </div>
+
+            <div class="ai-ring-visual" aria-hidden="true">
+              <div class="ring ring-outer"></div>
+              <div class="ring ring-mid"></div>
+              <div class="ring ring-inner"></div>
+              <div class="ring-core">
+                <span>AI</span>
+                <small>2K27</small>
+              </div>
+            </div>
+
+            <div class="countdown-block">
+              <p class="countdown-label" id="countdownLabel">Registration closes in</p>
+              <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="off">
+                <div class="cd-box">
+                  <span id="cdDays">--</span>
+                  <small>Days</small>
+                </div>
+                <div class="cd-box">
+                  <span id="cdHours">--</span>
+                  <small>Hours</small>
+                </div>
+                <div class="cd-box">
+                  <span id="cdMins">--</span>
+                  <small>Mins</small>
+                </div>
+                <div class="cd-box">
+                  <span id="cdSecs">--</span>
+                  <small>Secs</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="core-highlights">
+              <div>
+                <strong>4</strong>
+                <span>Tech Events</span>
+              </div>
+              <div>
+                <strong>₹300</strong>
+                <span>Per Person</span>
+              </div>
+              <div>
+                <strong>29 Jan</strong>
+                <span>Symposium</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="highlights-strip" aria-label="Event Highlights">
+      <div class="container highlights-grid">
+        <a href="events.html" class="highlight-item highlight-link">
+          <span class="hl-kicker">01</span>
+          <strong>4 Technical Events &rarr;</strong>
+          <p>Paper Presentation, Project Presentation, Technical Quiz, and Web Design.</p>
+        </a>
+        <div class="highlight-item">
+          <span class="hl-kicker">02</span>
+          <strong>Registration Fee: ₹300 / person</strong>
+          <p>Simple flat fee per participant (Leader + each team member). Lunch will be provided.</p>
+        </div>
+        <a href="register.html" class="highlight-item highlight-link">
+          <span class="hl-kicker">03</span>
+          <strong>Quick Online Registration &rarr;</strong>
+          <p>Fill details, pick events, add team members, and proceed to UPI payment.</p>
+        </a>
+        <a href="contact.html" class="highlight-item highlight-link">
+          <span class="hl-kicker">04</span>
+          <strong>Direct Coordinator Help &rarr;</strong>
+          <p>Reach Mathiyalagan or Rajesh A with one tap for any symposium queries.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-title">TECHNOVIZA <span>2K27</span></strong>
+        <p>Where Ideas Meet Intelligence &bull; Shree Venkateshwara Hi-Tech Engineering College (Dept. of AIML)</p>
+      </div>
+      <div class="footer-meta">
+        <span>29/01/2027 (Friday) &bull; College Auditorium &bull; Lunch will be provided</span>
+        <span>Registration Fee: ₹300 per person &bull; Last date: 27/01/2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Quick Action Bar -->
+  <div class="mobile-cta-bar" id="mobileCtaBar">
+    <div>
+      <small>Fee: ₹300 / person</small>
+      <strong>Lunch will be provided</strong>
+    </div>
+    <a href="register.html" class="btn btn-primary btn-sm" id="mobileCtaBtn">Register Now</a>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>

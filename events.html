@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050816" />
+  <title>Technical Events — TECHNOVIZA 2K27</title>
+  <meta
+    name="description"
+    content="Explore the four technical events at TECHNOVIZA 2K27: Paper Presentation, Project Presentation, Technical Quiz, and Web Design. View rules and timings."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="events">
+  <a class="skip-link" href="#mainContent">Skip to events</a>
+
+  <!-- Shared Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="TECHNOVIZA 2K27 Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" stroke="url(#brandGrad)" stroke-width="2" />
+            <circle cx="18" cy="18" r="4" fill="#00e5ff" />
+            <circle cx="10" cy="12" r="2.2" fill="#8b5cf6" />
+            <circle cx="26" cy="12" r="2.2" fill="#8b5cf6" />
+            <circle cx="11" cy="25" r="2.2" fill="#00e5ff" />
+            <circle cx="25" cy="25" r="2.2" fill="#00e5ff" />
+            <path d="M12 13L15.5 16M24 13L20.5 16M13 23.5L15.8 20.5M23 23.5L20.2 20.5" stroke="url(#brandGrad)" stroke-width="1.6" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="brandGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00e5ff" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>TECHNOVIZA <span>2K27</span></strong>
+          <small>Dept. of AIML</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="events.html" class="active" aria-current="page">Events</a>
+        <a href="register.html">Register</a>
+        <a href="payment.html">Payment</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html" class="btn btn-sm btn-primary nav-cta" id="navRegisterBtn">Register Now</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Page Header -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-eyebrow">Technical Events</span>
+        <h1>Compete Across Four Flagship Tracks</h1>
+        <p>
+          Choose one or more events during registration. Click <strong>Rules &amp; Timings</strong> on any card to read the complete guidelines, or select an event to jump straight to registration.
+        </p>
+        <div class="page-hero-pills">
+          <span class="event-pill">Date: 29/01/2027 (Friday)</span>
+          <span class="event-pill">Venue: College Auditorium</span>
+          <span class="event-pill">Registration Fee: ₹300 per person</span>
+          <span class="event-pill">Lunch will be provided</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <!-- Rendered dynamically from EVENTS_CONFIG in script.js -->
+        <div class="events-grid" id="eventsGrid"></div>
+
+        <div class="cta-strip glass-card">
+          <div>
+            <h3>Ready to lock in your spot?</h3>
+            <p>Registration fee is <strong>₹300 per person</strong> (Leader + team members). Closes <strong>27/01/2027, 11:59 PM IST</strong>.</p>
+          </div>
+          <a href="register.html" class="btn btn-primary btn-lg" id="eventsRegisterBtn">Register Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Event Rules Modal -->
+  <div class="modal-backdrop hidden" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+    <div class="modal-panel glass-card">
+      <button type="button" class="modal-close" id="closeRulesModal" aria-label="Close event rules">&times;</button>
+      <div class="modal-head">
+        <span class="mono-tag" id="modalEventTiming">Timing</span>
+        <h3 id="modalEventTitle">Event Name</h3>
+        <p id="modalEventDesc"></p>
+      </div>
+      <div class="modal-meta-row" id="modalEventMeta"></div>
+      <div class="modal-rules">
+        <h4>Rules &amp; Guidelines</h4>
+        <ul id="modalEventRules"></ul>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="modalSelectBtn">Select &amp; Register</button>
+        <button type="button" class="btn btn-ghost" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-title">TECHNOVIZA <span>2K27</span></strong>
+        <p>Where Ideas Meet Intelligence &bull; Shree Venkateshwara Hi-Tech Engineering College (Dept. of AIML)</p>
+      </div>
+      <div class="footer-meta">
+        <span>29/01/2027 (Friday) &bull; College Auditorium &bull; Lunch will be provided</span>
+        <span>Registration Fee: ₹300 per person &bull; Last date: 27/01/2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Quick Action Bar -->
+  <div class="mobile-cta-bar" id="mobileCtaBar">
+    <div>
+      <small>Fee: ₹300 / person</small>
+      <strong>4 Technical Events</strong>
+    </div>
+    <a href="register.html" class="btn btn-primary btn-sm" id="mobileCtaBtn">Register Now</a>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>

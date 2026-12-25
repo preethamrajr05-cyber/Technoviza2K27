@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050816" />
+  <title>Register — TECHNOVIZA 2K27</title>
+  <meta
+    name="description"
+    content="Step 1: Register for TECHNOVIZA 2K27. Enter participant details, pick events, add team members, and continue to payment. Registration Fee: ₹300 per person."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#mainContent">Skip to registration form</a>
+
+  <!-- Shared Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="TECHNOVIZA 2K27 Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" stroke="url(#brandGrad)" stroke-width="2" />
+            <circle cx="18" cy="18" r="4" fill="#00e5ff" />
+            <circle cx="10" cy="12" r="2.2" fill="#8b5cf6" />
+            <circle cx="26" cy="12" r="2.2" fill="#8b5cf6" />
+            <circle cx="11" cy="25" r="2.2" fill="#00e5ff" />
+            <circle cx="25" cy="25" r="2.2" fill="#00e5ff" />
+            <path d="M12 13L15.5 16M24 13L20.5 16M13 23.5L15.8 20.5M23 23.5L20.2 20.5" stroke="url(#brandGrad)" stroke-width="1.6" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="brandGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00e5ff" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>TECHNOVIZA <span>2K27</span></strong>
+          <small>Dept. of AIML</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="register.html" class="active" aria-current="page">Register</a>
+        <a href="payment.html">Payment</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html" class="btn btn-sm btn-primary nav-cta" id="navRegisterBtn">Register Now</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Page Header -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="flow-steps" aria-label="Registration Progress">
+          <span class="flow-step flow-active">1. Registration Details</span>
+          <span class="flow-sep" aria-hidden="true">&rarr;</span>
+          <span class="flow-step">2. Payment &amp; UTR</span>
+        </div>
+        <h1>Register for TECHNOVIZA 2K27</h1>
+        <p>
+          Fill in your team leader details, choose your technical events, and add any team members. Nothing is sent until you enter your 12-digit UPI Transaction ID (UTR) and submit on the next page.
+          Last date: <strong>27/01/2027 (11:59 PM IST)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <!-- Closed Banner (shown automatically after deadline) -->
+        <div class="closed-banner hidden" id="closedBanner" role="alert">
+          <div class="closed-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="15" y1="9" x2="9" y2="15" />
+              <line x1="9" y1="9" x2="15" y2="15" />
+            </svg>
+          </div>
+          <div>
+            <h3>Registrations Are Closed</h3>
+            <p>
+              Online registration closed on <strong>27/01/2027 at 11:59 PM IST</strong>. For urgent queries, please contact our coordinators on the <a href="contact.html" class="inline-link">Contact page</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="register-layout">
+          <!-- Main Form -->
+          <form class="reg-form glass-card" id="registrationForm" novalidate>
+            <!-- Step 1: Leader Details -->
+            <fieldset class="form-step">
+              <legend class="step-legend">
+                <span class="step-num">1</span>
+                <span>Participant / Team Leader Details</span>
+              </legend>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="leaderName">Full Name <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="leaderName"
+                    name="leaderName"
+                    placeholder="e.g., Arjun Kumar"
+                    autocomplete="name"
+                    maxlength="80"
+                    required
+                  />
+                  <span class="field-error" id="err-leaderName"></span>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email Address <span class="req">*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="e.g., arjun@college.edu"
+                    autocomplete="email"
+                    maxlength="120"
+                    required
+                  />
+                  <span class="field-error" id="err-email"></span>
+                </div>
+
+                <div class="field">
+                  <label for="phone">Phone Number (WhatsApp) <span class="req">*</span></label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    inputmode="numeric"
+                    placeholder="10-digit mobile number"
+                    autocomplete="tel"
+                    maxlength="15"
+                    required
+                  />
+                  <span class="field-error" id="err-phone"></span>
+                </div>
+
+                <div class="field">
+                  <label for="college">College Name <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="college"
+                    name="college"
+                    placeholder="e.g., Shree Venkateshwara Hi-Tech Engineering College"
+                    maxlength="140"
+                    required
+                  />
+                  <span class="field-error" id="err-college"></span>
+                </div>
+
+                <div class="field">
+                  <label for="department">Department <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="department"
+                    name="department"
+                    placeholder="e.g., AIML / CSE / ECE / IT"
+                    maxlength="80"
+                    required
+                  />
+                  <span class="field-error" id="err-department"></span>
+                </div>
+
+                <div class="field">
+                  <label for="year">Year of Study <span class="req">*</span></label>
+                  <select id="year" name="year" required>
+                    <option value="">Select year</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="PG / Other">PG / Other</option>
+                  </select>
+                  <span class="field-error" id="err-year"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: Select Events -->
+            <fieldset class="form-step">
+              <legend class="step-legend">
+                <span class="step-num">2</span>
+                <span>Select Technical Events <span class="req">*</span></span>
+              </legend>
+              <p class="step-hint">
+                Choose one or more events. Need rules &amp; timings? <a href="events.html" class="inline-link">View Events page</a>.
+              </p>
+              <div class="event-select-grid" id="eventSelectGrid"></div>
+              <span class="field-error" id="err-events"></span>
+            </fieldset>
+
+            <!-- Step 3: Team Members -->
+            <fieldset class="form-step">
+              <legend class="step-legend">
+                <span class="step-num">3</span>
+                <span>Team Member Names <span class="opt">(Optional)</span></span>
+              </legend>
+              <p class="step-hint">
+                Participating solo? Leave this blank. Adding team members increases the total fee by <strong>₹300 per person</strong>.
+              </p>
+
+              <div class="team-members-list" id="teamMembersList"></div>
+
+              <div class="team-actions">
+                <button type="button" class="btn btn-sm btn-secondary" id="addMemberBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  <span>Add Team Member</span>
+                </button>
+                <span class="team-count-chip" id="teamCountChip">1 person total (Leader only)</span>
+              </div>
+              <span class="field-error" id="err-team"></span>
+            </fieldset>
+
+            <div class="form-alert hidden" id="formAlert" role="alert" aria-live="assertive"></div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-lg btn-primary btn-full" id="continueBtn">
+                <span id="continueBtnText">Continue to Payment &bull; ₹300</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+              <p class="submit-note">
+                Your details are saved temporarily in this tab while you complete payment on the next page.
+              </p>
+            </div>
+          </form>
+
+          <!-- Sticky Summary Sidebar -->
+          <aside class="summary-sidebar" aria-label="Live Registration Summary">
+            <div class="summary-card glass-card">
+              <div class="summary-head">
+                <span class="mono-tag">LIVE SUMMARY</span>
+                <h3>Fee Calculator</h3>
+              </div>
+
+              <div class="summary-fee-tag">Registration Fee: <strong>₹300 per person</strong></div>
+
+              <dl class="summary-list">
+                <div>
+                  <dt>Event</dt>
+                  <dd>TECHNOVIZA 2K27</dd>
+                </div>
+                <div>
+                  <dt>Date &amp; Venue</dt>
+                  <dd>29/01/2027 &bull; Auditorium</dd>
+                </div>
+                <div>
+                  <dt>Selected Events</dt>
+                  <dd id="summaryEvents">None selected</dd>
+                </div>
+                <div>
+                  <dt>Team Leader</dt>
+                  <dd id="summaryLeader">—</dd>
+                </div>
+                <div>
+                  <dt>Participants</dt>
+                  <dd id="summaryParticipants">1 person (Leader only)</dd>
+                </div>
+                <div>
+                  <dt>Calculation</dt>
+                  <dd id="summaryFormula">₹300 × 1</dd>
+                </div>
+              </dl>
+
+              <div class="summary-total">
+                <span>Total Amount</span>
+                <strong id="summaryTotal">₹300</strong>
+              </div>
+
+              <div class="summary-checklist">
+                <div class="check-item" id="chkDetails">
+                  <span class="check-dot"></span> Leader details completed
+                </div>
+                <div class="check-item" id="chkEvents">
+                  <span class="check-dot"></span> At least 1 event selected
+                </div>
+              </div>
+
+              <div class="summary-deadline">
+                <small>Last date to register</small>
+                <strong>27/01/2027, 11:59 PM IST</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-title">TECHNOVIZA <span>2K27</span></strong>
+        <p>Where Ideas Meet Intelligence &bull; Shree Venkateshwara Hi-Tech Engineering College (Dept. of AIML)</p>
+      </div>
+      <div class="footer-meta">
+        <span>29/01/2027 (Friday) &bull; College Auditorium &bull; Lunch will be provided</span>
+        <span>Registration Fee: ₹300 per person &bull; Last date: 27/01/2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Quick Action Bar -->
+  <div class="mobile-cta-bar" id="mobileCtaBar">
+    <div>
+      <small>Fee: ₹300 / person</small>
+      <strong id="mobileTotalText">Total: ₹300</strong>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="mobileContinueBtn">Payment &rarr;</button>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
