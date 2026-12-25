@@ -13,15 +13,10 @@
 const CONFIG = {
   // Paste your deployed Google Apps Script Web App URL here (ends with /exec)
   // Leave empty until you deploy Code.gs (see README.md).
-  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyVW-IkIwi-wu59mlFpfjYJx-2-YC4Y9zba5HV9j4OK1Rrb-NM_spFMAAUcpp_NgMJv/exec',
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxknJFVTOm0TovphxsL4oBwSGYDGqGHvMUiUKS5bmY9By1atOIwGUlrLlkaqPEaO9BkM/exec',
 
   EVENT_TITLE: 'TECHNOVIZA 2K27',
   FEE_PER_PERSON: 300,
-  UPI_ID: '8073911926@nyes',
-  PAYEE_NAME: 'TECHNOVIZA 2K27',
-
-  // Optional: static FamPay/UPI QR image path (e.g. 'qr.png')
-  STATIC_QR_IMAGE_URL: '',
 
   // Registration closes after 27/01/2027 11:59 PM IST (enforced on server too)
   DEADLINE_ISO: '2027-01-27T23:59:59+05:30',
@@ -460,14 +455,13 @@ function setRegistrationClosed(closed) {
     if (continueBtnText) continueBtnText.textContent = 'Registrations Closed';
   }
 
-  const payForm = $('paymentForm');
-  if (payForm) {
-    payForm.classList.add('is-closed');
-    payForm.querySelectorAll('input, select, button').forEach((el) => {
-      el.disabled = true;
-    });
-    const submitBtnText = $('submitBtnText');
-    if (submitBtnText) submitBtnText.textContent = 'Registrations Closed';
+  const payPanel = $('paymentPanel');
+  if (payPanel) {
+    payPanel.classList.add('is-closed');
+    const payNowBtn = $('payNowBtn');
+    if (payNowBtn) payNowBtn.disabled = true;
+    const payBtnText = $('payBtnText');
+    if (payBtnText) payBtnText.textContent = 'Registrations Closed';
   }
 }
 
@@ -890,7 +884,6 @@ function initPaymentPage() {
   }
 
   state.pendingRegistration = saved;
-  $('upiIdValue').textContent = CONFIG.UPI_ID;
 
   const participantCount = 1 + (Array.isArray(saved.teamMembers) ? saved.teamMembers.length : 0);
   const totalAmount = participantCount * CONFIG.FEE_PER_PERSON;
@@ -898,13 +891,10 @@ function initPaymentPage() {
 
   $('paymentFormula').textContent = formulaFull;
   $('paymentTotalAmount').textContent = formatINR(totalAmount);
-  $('qrAmountText').textContent = formatINR(totalAmount);
-  $('instructionTotal').textContent = formatINR(totalAmount);
-  $('upiBtnAmount').textContent = formatINR(totalAmount);
   $('mobileTotalText').textContent = `Total: ${formatINR(totalAmount)}`;
 
-  if (!state.registrationClosed) {
-    $('submitBtnText').textContent = `Submit Registration • ${formatINR(totalAmount)}`;
+  if (!state.registrationClosed && $('payBtnText')) {
+    $('payBtnText').textContent = `Pay ${formatINR(totalAmount)} with Razorpay`;
   }
 
   // Fill Review Sidebar
@@ -920,39 +910,13 @@ function initPaymentPage() {
   $('payReviewCount').textContent = participantCount === 1 ? '1 person (Leader)' : `${participantCount} people`;
   $('payReviewTotal').textContent = formatINR(totalAmount);
 
-  updatePaymentUI(totalAmount);
-  initPaymentActions();
-
-  const utrInput = $('utr');
-  if (utrInput) {
-    utrInput.addEventListener('input', () => {
-      // Keep digits only, max 12 characters
-      const cleaned = utrInput.value.replace(/\D/g, '').slice(0, 12);
-      if (utrInput.value !== cleaned) utrInput.value = cleaned;
-      clearError('utr');
-    });
-  }
-
-  const form = $('paymentForm');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  const startPayment = async () => {
     if (state.submitting) return;
+    hideFormAlert();
 
     if (state.registrationClosed || nowMs() > deadlineMs) {
       setRegistrationClosed(true);
       showFormAlert('Registration closed on 27/01/2027 at 11:59 PM IST.', 'error');
-      return;
-    }
-
-    clearAllErrors();
-    const utr = ($('utr')?.value || '').trim();
-    if (!/^\d{12}$/.test(utr)) {
-      setError('utr', 'Please enter a valid 12-digit UPI Transaction ID (UTR) containing digits only.');
-      showFormAlert('Please enter your 12-digit UPI Transaction ID (UTR) before submitting.', 'error');
-      if ($('utr')) {
-        $('utr').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        $('utr').focus({ preventScroll: true });
-      }
       return;
     }
 
@@ -964,138 +928,125 @@ function initPaymentPage() {
       return;
     }
 
-    const payload = {
-      leaderName: saved.leaderName,
-      email: saved.email,
-      phone: saved.phone,
-      college: saved.college,
-      department: saved.department,
-      year: saved.year,
-      events: saved.events,
-      teamMembers: saved.teamMembers || [],
-      utr,
-    };
+    if (typeof window.Razorpay !== 'function') {
+      showFormAlert('Could not load Razorpay Checkout. Please check your internet connection and refresh.', 'error');
+      return;
+    }
 
-    setSubmitting(true, totalAmount);
+    setPayBusy(true, 'Creating secure order…', totalAmount);
     try {
-      const response = await fetch(CONFIG.SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
+      // 1. Ask Code.gs to validate form, compute amount, create Razorpay order, & save "Unpaid" in PendingOrders
+      const orderRes = await postJson(CONFIG.SCRIPT_URL, {
+        action: 'createOrder',
+        leaderName: saved.leaderName,
+        email: saved.email,
+        phone: saved.phone,
+        college: saved.college,
+        department: saved.department,
+        year: saved.year,
+        events: saved.events,
+        teamMembers: saved.teamMembers || [],
       });
 
-      const rawText = await response.text();
-      let result;
-      try {
-        result = JSON.parse(rawText);
-      } catch {
-        throw new Error('Unexpected response from server. Please check the Apps Script deployment settings.');
+      if (!orderRes.ok) {
+        if (orderRes.closed) setRegistrationClosed(true);
+        throw new Error(orderRes.message || 'Could not create payment order.');
       }
 
-      if (!response.ok || !result.ok) {
-        if (result && result.closed) {
-          setRegistrationClosed(true);
-        }
-        throw new Error((result && result.message) || 'Could not complete registration. Please try again.');
-      }
+      // 2. Open Razorpay Standard Checkout
+      const rzp = new window.Razorpay({
+        key: orderRes.keyId,
+        amount: orderRes.amountPaise,
+        currency: 'INR',
+        name: CONFIG.EVENT_TITLE,
+        description: `${orderRes.participantCount} participant(s) registration`,
+        order_id: orderRes.orderId,
+        prefill: orderRes.prefill || {
+          name: saved.leaderName,
+          email: saved.email,
+          contact: saved.phone,
+        },
+        theme: { color: '#00d4f0' },
+        handler: async (response) => {
+          // 3. Verify signature & confirm capture server-side before showing success
+          setPayBusy(true, 'Verifying payment…', totalAmount);
+          try {
+            const verifyRes = await postJson(CONFIG.SCRIPT_URL, {
+              action: 'verifyPayment',
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
 
-      clearSavedRegistration();
-      showSuccessReceipt(result);
+            if (!verifyRes.ok || verifyRes.paymentStatus !== 'Verified') {
+              throw new Error(verifyRes.message || 'Payment verification pending. If deducted, it will be rechecked automatically.');
+            }
+
+            clearSavedRegistration();
+            showSuccessReceipt(verifyRes);
+          } catch (verifyErr) {
+            showFormAlert(
+              verifyErr.message || 'Could not verify payment right now. If money was deducted, our system will recheck automatically.',
+              'error'
+            );
+          } finally {
+            setPayBusy(false, '', totalAmount);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setPayBusy(false, '', totalAmount);
+            showFormAlert('Payment window closed before completion. You can try again anytime before the deadline.', 'info');
+          },
+        },
+      });
+
+      rzp.on('payment.failed', (resp) => {
+        setPayBusy(false, '', totalAmount);
+        const reason = resp && resp.error && resp.error.description
+          ? resp.error.description
+          : 'Payment failed. Please try again.';
+        showFormAlert(reason, 'error');
+      });
+
+      rzp.open();
     } catch (err) {
-      showFormAlert(
-        err.message || 'Network error while submitting registration. Please check your internet connection and try again.',
-        'error'
-      );
-    } finally {
-      setSubmitting(false, totalAmount);
+      setPayBusy(false, '', totalAmount);
+      showFormAlert(err.message || 'Could not start checkout. Please try again.', 'error');
     }
-  });
-
-  const mobileSubmitBtn = $('mobileSubmitBtn');
-  if (mobileSubmitBtn) {
-    mobileSubmitBtn.addEventListener('click', () => {
-      if (form.requestSubmit) {
-        form.requestSubmit();
-      } else {
-        form.dispatchEvent(new Event('submit', { cancelable: true }));
-      }
-    });
-  }
-}
-
-function buildUpiUri(amount) {
-  const params = new URLSearchParams({
-    pa: CONFIG.UPI_ID,
-    pn: CONFIG.PAYEE_NAME,
-    am: String(amount),
-    cu: 'INR',
-    tn: `${CONFIG.EVENT_TITLE} Registration`,
-  });
-  return `upi://pay?${params.toString()}`;
-}
-
-function updatePaymentUI(totalAmount) {
-  const upiUri = buildUpiUri(totalAmount);
-  $('upiDeepLink').setAttribute('href', upiUri);
-
-  if (state.lastQrAmount === totalAmount) return;
-  state.lastQrAmount = totalAmount;
-
-  const frame = $('qrFrame');
-  if (!frame) return;
-
-  if (CONFIG.STATIC_QR_IMAGE_URL) {
-    frame.innerHTML = `<img src="${escapeHtml(CONFIG.STATIC_QR_IMAGE_URL)}" alt="UPI Payment QR Code for ${escapeHtml(CONFIG.UPI_ID)}" />`;
-    return;
-  }
-
-  if (typeof window.qrcode === 'function') {
-    try {
-      const qr = window.qrcode(0, 'M');
-      qr.addData(upiUri);
-      qr.make();
-      frame.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
-      const svg = frame.querySelector('svg');
-      if (svg) svg.setAttribute('aria-label', `UPI QR code for ${formatINR(totalAmount)} to ${CONFIG.UPI_ID}`);
-      return;
-    } catch {
-      // Fall through to fallback image API
-    }
-  }
-
-  const fallbackImg = document.createElement('img');
-  fallbackImg.alt = `UPI QR code for ${formatINR(totalAmount)} to ${CONFIG.UPI_ID}`;
-  fallbackImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(upiUri)}`;
-  fallbackImg.onerror = () => {
-    frame.innerHTML = `<div class="qr-placeholder">QR unavailable offline.<br/>Pay directly to:<br/><strong>${escapeHtml(CONFIG.UPI_ID)}</strong></div>`;
   };
-  frame.innerHTML = '';
-  frame.appendChild(fallbackImg);
+
+  $('payNowBtn').addEventListener('click', startPayment);
+  const mobilePayBtn = $('mobilePayBtn');
+  if (mobilePayBtn) mobilePayBtn.addEventListener('click', startPayment);
 }
 
-function initPaymentActions() {
-  const copyBtn = $('copyUpiBtn');
-  if (!copyBtn) return;
-  copyBtn.addEventListener('click', async () => {
-    await copyText(CONFIG.UPI_ID, `UPI ID copied: ${CONFIG.UPI_ID}`);
-    const label = $('copyUpiLabel');
-    label.textContent = 'Copied!';
-    setTimeout(() => {
-      label.textContent = 'Copy';
-    }, 1800);
+async function postJson(url, bodyObj) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(bodyObj),
   });
+  const rawText = await response.text();
+  try {
+    return JSON.parse(rawText);
+  } catch {
+    throw new Error('Unexpected response from server. Please check the Apps Script deployment settings.');
+  }
 }
 
-function setSubmitting(busy, totalAmount) {
+function setPayBusy(busy, label, totalAmount) {
   state.submitting = busy;
-  const btn = $('submitBtn');
-  const spinner = $('submitSpinner');
+  const btn = $('payNowBtn');
+  const mobileBtn = $('mobilePayBtn');
+  const spinner = $('paySpinner');
   if (btn) btn.disabled = busy || state.registrationClosed;
+  if (mobileBtn) mobileBtn.disabled = busy || state.registrationClosed;
   if (spinner) spinner.classList.toggle('hidden', !busy);
-  if ($('submitBtnText')) {
-    $('submitBtnText').textContent = busy
-      ? 'Saving Registration…'
-      : `Submit Registration • ${formatINR(totalAmount)}`;
+  if ($('payBtnText')) {
+    $('payBtnText').textContent = busy
+      ? (label || 'Processing…')
+      : `Pay ${formatINR(totalAmount)} with Razorpay`;
   }
 }
 
@@ -1106,8 +1057,9 @@ function showSuccessReceipt(result) {
     ['Events', Array.isArray(result.events) ? result.events.join(', ') : (result.events || '—')],
     ['Participants', `${result.participantCount || 1} person(s)`],
     ['Total Amount', formatINR(result.totalAmount || CONFIG.FEE_PER_PERSON)],
-    ['Transaction ID (UTR)', result.utr || '—'],
-    ['Payment Status', result.paymentStatus || 'Pending verification'],
+    ['Order ID', result.orderId || '—'],
+    ['Payment ID', result.paymentId || '—'],
+    ['Payment Status', result.paymentStatus || 'Verified'],
   ];
 
   $('successReceipt').innerHTML = rows
